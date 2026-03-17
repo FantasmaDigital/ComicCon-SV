@@ -21,7 +21,7 @@ const proposal = {
                 {
                     item: "Diseño y Creación Web",
                     detalle:
-                        "Desarrollo a medida con Astro y React, optimización de velocidad (Core Web Vitals) y diseño UI/UX responsivo.",
+                        "Desarrollo a medida con Astro y React enfocado 100% en los requerimientos del dueño del evento. Diseño UI/UX responsivo, optimización de velocidad (Core Web Vitals) y arquitectura escalable.",
                     precio: 250.0,
                 },
                 {
@@ -32,7 +32,7 @@ const proposal = {
                 },
             ],
             total: 270.0,
-            notas: "Dominio (ej. .com, .sv) a proporcionar por la organización.",
+            notas: "El valor puede variar si se requieren funciones complejas como pasarelas de pago conectadas a bancos. Dominio (ej. .com, .sv) a proporcionar por la organización.",
             metodo_pago: "50% anticipo / 50% contra entrega",
         },
         {
@@ -112,91 +112,8 @@ const proposal = {
     <div class="absolute inset-0 opacity-20 pointer-events-none halftone-bg">
     </div>
 
-    <!-- Importance Notice / Disclaimer Modal -->
-    <div
-        id="disclaimer-modal"
-        class="fixed inset-0 z-[1000] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm hidden"
-    >
-        <div
-            class="max-w-2xl w-full bg-red-600 border-[8px] border-black p-10 shadow-[20px_20px_0px_0px_#000] transform -rotate-1 relative"
-        >
-            <!-- Close Button -->
-            <button
-                id="close-disclaimer"
-                class="absolute -top-8 -right-8 bg-white border-4 border-black p-2 hover:scale-110 transition-transform shadow-[5px_5px_0px_0px_#000] group"
-            >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="w-8 h-8 text-black group-hover:text-red-600"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="4"
-                        d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
+    <!-- Hero Proposal Text -->
 
-            <div class="flex flex-col items-center text-center">
-                <div
-                    class="bg-white text-red-600 p-4 border-4 border-black mb-6 animate-pulse"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="w-16 h-16"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="3"
-                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                        ></path>
-                    </svg>
-                </div>
-
-                <h4
-                    class="text-5xl font-black text-white uppercase tracking-wider mb-6"
-                    style="font-family: 'Bangers', cursive; -webkit-text-stroke: 1px black;"
-                >
-                    ¡ALERTA DE MISIÓN!
-                </h4>
-
-                <p
-                    class="text-2xl font-bold text-white mb-8 italic leading-tight"
-                    style="font-family: 'Comic Neue', cursive;"
-                >
-                    Este diseño es <span class="bg-black text-white px-2"
-                        >MERAMENTE ILUSTRATIVO</span
-                    > para fines de cotización.
-                </p>
-
-                <p
-                    class="text-xl font-bold text-white/90 italic leading-tight mb-10"
-                    style="font-family: 'Comic Neue', cursive;"
-                >
-                    El arte final y la arquitectura se desarrollarán
-                    específicamente según tus <span
-                        class="underline decoration-4 decoration-yellow-400"
-                        >requerimientos, funciones y la temática</span
-                    > que definas.
-                </p>
-
-                <button
-                    id="accept-disclaimer"
-                    class="bg-yellow-400 border-[6px] border-black px-12 py-4 text-3xl font-black uppercase shadow-[8px_8px_0px_0px_#000] hover:scale-105 active:translate-y-1 active:shadow-none transition-all"
-                    style="font-family: 'Bangers', cursive;"
-                >
-                    ¡ENTENDIDO!
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- Hero Proposal Text -->
     <div class="max-w-6xl w-full px-4 md:px-6 relative z-[100] flex flex-col items-center text-center -mt-24 md:-mt-36 mb-24 md:mb-32">
@@ -516,6 +433,92 @@ const proposal = {
     </div>
     <Footer />
 </section>
+
+<!-- Importance Notice / Disclaimer Modal -->
+<div
+    id="disclaimer-modal"
+    class="fixed inset-0 z-[99999] flex items-center justify-center p-4 md:p-6 bg-black/80 backdrop-blur-sm hidden"
+>
+    <div
+        class="max-w-2xl w-full max-h-[95vh] overflow-y-auto bg-red-600 border-[4px] md:border-[8px] border-black p-6 md:p-10 shadow-[10px_10px_0px_0px_#000] md:shadow-[20px_20px_0px_0px_#000] transform -rotate-1 relative no-scrollbar"
+    >
+        <!-- Close Button -->
+        <button
+            id="close-disclaimer"
+            class="absolute -top-3 -right-3 md:-top-8 md:-right-8 bg-white border-2 md:border-4 border-black p-2 hover:scale-110 transition-transform shadow-[3px_3px_0px_0px_#000] md:shadow-[5px_5px_0px_0px_#000] group z-[999999]"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 md:w-8 md:h-8 text-black group-hover:text-red-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="4"
+                    d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <div class="flex flex-col items-center text-center mt-2 md:mt-0">
+            <div
+                class="bg-white text-red-600 p-3 md:p-4 border-[3px] md:border-4 border-black mb-4 md:mb-6 animate-pulse"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-10 h-10 md:w-16 md:h-16"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    ></path>
+                </svg>
+            </div>
+
+            <h4
+                class="text-4xl md:text-5xl font-black text-white uppercase tracking-wider mb-4 md:mb-6 leading-tight"
+                style="font-family: 'Bangers', cursive; -webkit-text-stroke: 1px black;"
+            >
+                ¡ALERTA DE MISIÓN!
+            </h4>
+
+            <p
+                class="text-lg md:text-2xl font-bold text-white mb-6 md:mb-8 italic leading-tight"
+                style="font-family: 'Comic Neue', cursive;"
+            >
+                Este diseño es <span class="bg-black text-white px-2 mt-1 inline-block"
+                    >MERAMENTE ILUSTRATIVO</span
+                > para fines de cotización.
+            </p>
+
+            <p
+                class="text-base md:text-xl font-bold text-white/90 italic leading-tight mb-8 md:mb-10"
+                style="font-family: 'Comic Neue', cursive;"
+            >
+                El arte final y la arquitectura se desarrollarán
+                específicamente según tus <span
+                    class="underline decoration-[3px] md:decoration-4 decoration-yellow-400"
+                    >requerimientos exactos, funciones y la temática</span
+                > que definas. El sitio será creado totalmente a tu medida. Las integraciones extra como pasarelas bancarias se cotizan por separado.
+            </p>
+
+            <button
+                id="accept-disclaimer"
+                class="bg-yellow-400 border-[4px] md:border-[6px] border-black px-8 md:px-12 py-3 md:py-4 text-2xl md:text-3xl font-black uppercase shadow-[6px_6px_0px_0px_#000] md:shadow-[8px_8px_0px_0px_#000] hover:scale-105 active:translate-y-1 active:shadow-none transition-all"
+                style="font-family: 'Bangers', cursive;"
+            >
+                ¡ENTENDIDO!
+            </button>
+        </div>
+    </div>
+</div>
 
 <style>
     .halftone-bg {
