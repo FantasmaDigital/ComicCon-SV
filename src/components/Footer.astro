@@ -1,0 +1,95 @@
+---
+const socialLinks = [
+    { name: "Facebook", href: "https://www.facebook.com/p/Fantasma-Digital-61550038745296/", icon: "FB" },
+    { name: "Instagram", href: "https://www.instagram.com/fantasmadigitalsv/", icon: "IG" },
+    { name: "WhatsApp", href: "https://wa.me/50377079798", icon: "WA" },
+    { name: "Website", href: "https://fantasmadigital.dev/", icon: "WEB" },
+];
+---
+
+<footer
+    id="contacto"
+    class="w-full bg-white border-t-[8px] border-black py-16 px-6 relative z-30 mt-20 scroll-mt-20"
+>
+    <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12"
+    >
+        <!-- Brand / Contact -->
+        <div
+            class="flex flex-col items-center md:items-start text-center md:text-left"
+        >
+            <h3
+                class="text-5xl font-black text-black uppercase tracking-[0.25em] mb-4"
+                style="font-family: 'Bangers', cursive;"
+            >
+                Fantasma <span class="text-red-600">Digital</span>
+            </h3>
+            <p
+                class="text-xl font-bold text-black max-w-sm italic"
+                style="font-family: 'Comic Neue', cursive;"
+            >
+                Expertos en crear experiencias digitales legendarias. <br />
+                Donde la tecnología se encuentra con la creatividad.
+            </p>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex flex-col items-center">
+            <h4
+                class="text-3xl font-black text-black uppercase mb-6"
+                style="font-family: 'Bangers', cursive;"
+            >
+                Conéctate con el Equipo
+            </h4>
+            <div class="flex gap-4">
+                {
+                    socialLinks.map((link) => (
+                        <a
+                            href={link.href}
+                            class="w-14 h-14 bg-yellow-400 border-4 border-black flex items-center justify-center text-2xl font-black text-black shadow-[4px_4px_0px_0px_#000] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+                            style="font-family: 'Bangers', cursive;"
+                        >
+                            {link.icon}
+                        </a>
+                    ))
+                }
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div
+            class="transform rotate-0 md:rotate-2 bg-[#fef08a] border-4 border-black p-6 md:p-8 shadow-[8px_8px_0px_0px_#000] md:shadow-[10px_10px_0px_0px_#000] flex flex-col gap-2 mx-4 md:mx-0 text-center md:text-left"
+        >
+            <p
+                class="text-2xl font-black text-black uppercase leading-none mb-2"
+                style="font-family: 'Bangers', cursive;"
+            >
+                ¿Iniciamos la Misión?
+            </p>
+            <a
+                href="mailto:info@fantasmadigital.dev"
+                class="text-xl font-bold text-red-600 underline decoration-black underline-offset-4 break-all"
+                style="font-family: 'Comic Neue', cursive;"
+            >
+                info@fantasmadigital.dev
+            </a>
+            <a
+                href="https://wa.me/50377079798"
+                target="_blank"
+                class="text-xl font-black text-green-700 hover:text-green-600 transition-colors"
+                style="font-family: 'Bangers', cursive;"
+            >
+                WHATSAPP: +503 7707-9798
+            </a>
+        </div>
+    </div>
+
+    <div class="mt-16 pt-8 border-t-4 border-black/10 text-center">
+        <p
+            class="text-lg font-bold text-black opacity-60 uppercase"
+            style="font-family: 'Bangers', cursive;"
+        >
+            © 2026 Fantasma Digital • Ingeniería Digital de Vanguardia
+        </p>
+    </div>
+</footer>

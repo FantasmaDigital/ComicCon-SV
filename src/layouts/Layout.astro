@@ -1,15 +1,45 @@
+---
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+---
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/svg+xml" href="/img/comiccon.png" />
+		<link rel="icon" href="/img/comiccon.png" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		
+		<!-- SEO Metadata -->
+		<title>Propuesta de Servicios - ComicConSV</title>
+		<meta name="description" content="Propuesta de Servicios para ComicConSV" />
+		<meta name="keywords" content="Fantasma Digital, Desarrollo Web, ComicCon SV, Astro, React, Ingeniería Digital" />
+		<meta name="author" content="Fantasma Digital" />
+
+		<!-- Open Graph / Social Media -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://fantasmadigital.dev/" />
+		<meta property="og:title" content="Propuesta de Servicios para ComicConSV" />
+		<meta property="og:description" content="Propuesta de Servicios para ComicConSV" />
+		<meta property="og:image" content="/img/comiccon.png" />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content="https://fantasmadigital.dev/" />
+		<meta property="twitter:title" content="Propuesta de Servicios para ComicConSV" />
+		<meta property="twitter:description" content="Experiencias digitales legendarias para eventos de alto impacto." />
+		<meta property="twitter:image" content="/img/comiccon.png" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
 	</head>
 	<body>
-		<slot />
+		<Header />
+		<div class="min-h-screen w-full overflow-x-hidden">
+			<slot />
+		</div>
 	</body>
 </html>
 

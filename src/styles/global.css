@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+html {
+    scroll-behavior: smooth;
+}
+
+@theme {
+    /* Aquí defines tus colores personalizados de Fantasma Digital */
+    --color-fantasma-neon: #00ffcc;
+    --font-comic: "Inter", "Comic Sans MS", sans-serif;
+}

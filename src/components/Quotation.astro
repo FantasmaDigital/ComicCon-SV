@@ -1,0 +1,633 @@
+---
+import Footer from "./Footer.astro";
+
+const proposal = {
+    cliente: "Comic Con El Salvador",
+    proveedor: "Fantasma Digital",
+    proyecto: "Infraestructura Digital y Landing Page 2026",
+    tecnologias_core: [
+        "Astro 4.0",
+        "React JS",
+        "Tailwind CSS 4",
+        "Vercel Edge",
+    ],
+    opciones: [
+        {
+            id: "opcion_profesional",
+            titulo: "Servicios Profesionales (Tarifa Preferencial)",
+            descripcion:
+                "Desarrollo técnico integral con descuento especial por interés de alianza estratégica.",
+            conceptos: [
+                {
+                    item: "Diseño y Creación Web",
+                    detalle:
+                        "Desarrollo a medida con Astro y React, optimización de velocidad (Core Web Vitals) y diseño UI/UX responsivo.",
+                    precio: 250.0,
+                },
+                {
+                    item: "Hosting Profesional (1 año)",
+                    detalle:
+                        "Despliegue en red de borde (Edge Network) de Vercel con Certificado SSL y protección DDoS.",
+                    precio: 20.0,
+                },
+            ],
+            total: 270.0,
+            notas: "Dominio (ej. .com, .sv) a proporcionar por la organización.",
+            metodo_pago: "50% anticipo / 50% contra entrega",
+        },
+        {
+            id: "opcion_patrocinio",
+            titulo: "Alianza de Patrocinio Tecnológico",
+            descripcion:
+                "Costo cero en desarrollo y hosting a cambio de presencia de marca oficial.",
+            conceptos: [
+                {
+                    item: "Desarrollo y Despliegue Full Stack",
+                    detalle:
+                        "Mismas especificaciones técnicas que el plan profesional.",
+                    precio: 0.0,
+                },
+                {
+                    item: "Hosting y Mantenimiento (1 año)",
+                    detalle: "Cortesía de Fantasma Digital.",
+                    precio: 0.0,
+                },
+            ],
+            acuerdo_patrocinio: {
+                categorias: [
+                    {
+                        nombre: "Presencia Digital",
+                        items: [
+                            "Inclusión de logo de Fantasma Digital en el footer de la web oficial y sección de 'Aliados'.",
+                            "Mención oficial en 3 publicaciones (Instagram/FB) como 'Digital Experience Partner'.",
+                            "Taggeo de la cuenta oficial de Fantasma Digital en historias durante los días del evento."
+                        ]
+                    },
+                    {
+                        nombre: "Presencia Física",
+                        items: [
+                            "Inclusión del logo en el 'Backing' oficial de prensa y zona de entrevistas.",
+                            "Ubicación de marca en tótems informativos o mapas del recinto (Zona Tecnológica).",
+                            "Derecho a colocar 1 Roll-up o Banner físico en un punto estratégico de alta afluencia.",
+                        ]
+                    },
+                    {
+                        nombre: "Acceso y Networking",
+                        items: [
+                            "5 Pases de cortesía (All Access) para el equipo técnico de Fantasma Digital.",
+                            "Derecho a usar el título oficial de 'Partner Tecnológico de Comic Con SV 2026' en comunicaciones propias."
+                        ]
+                    }
+                ]
+            },
+            total: 0.0,
+            notas: "Sujeto a aprobación tras revisión de alcance de exposición.",
+        },
+    ],
+    valor_agregado: [
+        {
+            titulo: "Seguridad de Vanguardia",
+            descripcion:
+                "Arquitectura estática (Jamstack) que elimina vulnerabilidades comunes.",
+        },
+        {
+            titulo: "Carga Instantánea",
+            descripcion:
+                "Optimización móvil para que los fans carguen la info en segundos.",
+        },
+        {
+            titulo: "Soporte Técnico Directo",
+            descripcion:
+                "Canal directo de comunicación durante los días del evento.",
+        },
+    ],
+};
+---
+
+<section
+    id="quotation"
+    class="w-full bg-[#fef08a] flex flex-col items-center z-30 relative left-0"
+>
+    <!-- Halftone Pattern Overlay -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none halftone-bg">
+    </div>
+
+    <!-- Importance Notice / Disclaimer Modal -->
+    <div
+        id="disclaimer-modal"
+        class="fixed inset-0 z-[1000] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm hidden"
+    >
+        <div
+            class="max-w-2xl w-full bg-red-600 border-[8px] border-black p-10 shadow-[20px_20px_0px_0px_#000] transform -rotate-1 relative"
+        >
+            <!-- Close Button -->
+            <button
+                id="close-disclaimer"
+                class="absolute -top-8 -right-8 bg-white border-4 border-black p-2 hover:scale-110 transition-transform shadow-[5px_5px_0px_0px_#000] group"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-8 h-8 text-black group-hover:text-red-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="4"
+                        d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="flex flex-col items-center text-center">
+                <div
+                    class="bg-white text-red-600 p-4 border-4 border-black mb-6 animate-pulse"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="w-16 h-16"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="3"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                        ></path>
+                    </svg>
+                </div>
+
+                <h4
+                    class="text-5xl font-black text-white uppercase tracking-wider mb-6"
+                    style="font-family: 'Bangers', cursive; -webkit-text-stroke: 1px black;"
+                >
+                    ¡ALERTA DE MISIÓN!
+                </h4>
+
+                <p
+                    class="text-2xl font-bold text-white mb-8 italic leading-tight"
+                    style="font-family: 'Comic Neue', cursive;"
+                >
+                    Este diseño es <span class="bg-black text-white px-2"
+                        >MERAMENTE ILUSTRATIVO</span
+                    > para fines de cotización.
+                </p>
+
+                <p
+                    class="text-xl font-bold text-white/90 italic leading-tight mb-10"
+                    style="font-family: 'Comic Neue', cursive;"
+                >
+                    El arte final y la arquitectura se desarrollarán
+                    específicamente según tus <span
+                        class="underline decoration-4 decoration-yellow-400"
+                        >requerimientos, funciones y la temática</span
+                    > que definas.
+                </p>
+
+                <button
+                    id="accept-disclaimer"
+                    class="bg-yellow-400 border-[6px] border-black px-12 py-4 text-3xl font-black uppercase shadow-[8px_8px_0px_0px_#000] hover:scale-105 active:translate-y-1 active:shadow-none transition-all"
+                    style="font-family: 'Bangers', cursive;"
+                >
+                    ¡ENTENDIDO!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Proposal Text -->
+    <div class="max-w-6xl w-full px-4 md:px-6 relative z-[100] flex flex-col items-center text-center -mt-24 md:-mt-36 mb-24 md:mb-32">
+        <div class="transform -rotate-2 bg-white/95 backdrop-blur-sm border-[4px] md:border-[6px] border-black p-6 md:p-12 shadow-[12px_12px_0px_0px_rgba(239,68,68,1)] md:shadow-[20px_20px_0px_0px_rgba(239,68,68,1)] relative">
+            <h1
+                class="text-4xl md:text-7xl font-black text-black uppercase tracking-[0.08em] leading-[1.1] mb-6 md:mb-8"
+                style="font-family: 'Bangers', cursive;"
+            >
+                Propuesta para sitio web <br />
+                <span class="text-red-600 drop-shadow-[3px_3px_0px_#000] md:drop-shadow-[5px_5px_0px_#000]"
+                    >ComicCon El Salvador</span
+                >
+            </h1>
+
+            <div class="max-w-4xl mx-auto mt-4 md:mt-6">
+                <p
+                    class="text-xl md:text-4xl font-bold text-gray-900 leading-tight italic"
+                    style="font-family: 'Comic Neue', cursive;"
+                >
+                    Tu evento merece una <span
+                        class="bg-yellow-400 px-2 md:px-3 border-2 border-black"
+                        >presencia en línea legendaria</span
+                    >. Diseñamos un portal que captura toda la magia de ComicCon
+                    El Salvador para compartirla con miles de personas.
+                </p>
+            </div>
+
+            <!-- "POW!" style decorative elements -->
+            <div
+                class="absolute -top-10 -left-6 md:-top-12 md:-left-12 transform -rotate-12 bg-yellow-400 border-2 md:border-4 border-black px-4 md:px-6 py-2 md:py-3 font-black text-xl md:text-3xl uppercase shadow-[4px_4px_0px_#000] md:shadow-[6px_6px_0px_#000]"
+                style="font-family: 'Bangers', cursive;"
+            >
+                ¡ULTRA-RÁPIDO!
+            </div>
+            <div
+                class="absolute -bottom-8 -right-4 md:-bottom-10 md:-right-8 transform rotate-12 bg-blue-500 border-2 md:border-4 border-black px-4 md:px-6 py-2 md:py-3 font-black text-xl md:text-3xl text-white uppercase shadow-[4px_4px_0px_#000] md:shadow-[6px_6px_0px_#000]"
+                style="font-family: 'Bangers', cursive;"
+            >
+                ¡FULL HD!
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Selection Menu -->
+    <div
+        class="max-w-5xl w-full relative z-50 mb-8 md:mb-12 flex flex-col items-center px-4"
+    >
+        <h2
+            class="text-3xl md:text-5xl font-black text-black uppercase mb-6 md:mb-8 tracking-[0.1em] text-center"
+            style="font-family: 'Bangers', cursive;"
+        >
+            ¡Selecciona tu Plan de Misión!
+        </h2>
+        <div class="flex gap-4 md:gap-6 flex-wrap justify-center">
+            {
+                proposal.opciones.map((opc, index) => (
+                    <button
+                        data-option-id={opc.id}
+                        class={`option-btn transform transition-all border-[4px] md:border-[6px] border-black px-6 md:px-10 py-3 md:py-5 text-xl md:text-2xl font-black uppercase shadow-[6px_6px_0px_0px_#000] md:shadow-[10px_10px_0px_0px_#000] active:translate-x-1 active:translate-y-1 active:shadow-none tracking-[0.1em]
+                           ${index === 0 ? "bg-red-600 text-white -rotate-2 active-option" : "bg-white text-black rotate-1"}`}
+                        style="font-family: 'Comic Neue', cursive;"
+                    >
+                        {opc.titulo}
+                    </button>
+                ))
+            }
+        </div>
+    </div>
+
+    <div class="max-w-5xl w-full relative z-20 px-4">
+        <!-- Tables Container -->
+        {
+            proposal.opciones.map((opc, index) => (
+                <div
+                    id={opc.id}
+                    class={`proposal-container ${index === 0 ? "" : "hidden"}`}
+                >
+                    <div class="mb-8 md:mb-12 text-center">
+                        <p
+                            class="text-xl md:text-3xl font-bold text-gray-800 italic bg-white/80 inline-block px-4 border-x-4 border-black border-dashed"
+                            style="font-family: 'Comic Neue', cursive;"
+                        >
+                            "{opc.descripcion}"
+                        </p>
+                    </div>
+
+                    <!-- Small hint for mobile horizontal scroll -->
+                    <div class="md:hidden flex justify-center items-center gap-2 mb-2 text-black/50 font-black animate-pulse text-sm">
+                        <span>DESLIZA</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </div>
+
+                    <div class="comic-container bg-white border-[4px] md:border-[6px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] md:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] rounded-sm overflow-x-auto no-scrollbar mb-8 md:mb-12">
+                        <table class="w-full text-left border-collapse min-w-[600px] md:min-w-0">
+                            <thead class="bg-black text-white">
+                                <tr>
+                                    <th
+                                        class="py-4 md:py-6 px-4 md:px-8 uppercase text-xl md:text-2xl tracking-widest"
+                                        style="font-family: 'Bangers', cursive;"
+                                    >
+                                        Concepto
+                                    </th>
+                                    <th
+                                        class="py-4 md:py-6 px-4 md:px-8 uppercase text-xl md:text-2xl tracking-widest"
+                                        style="font-family: 'Bangers', cursive;"
+                                    >
+                                        Detalles Tácticos
+                                    </th>
+                                    <th
+                                        class="py-4 md:py-6 px-4 md:px-8 uppercase text-xl md:text-2xl tracking-widest text-right"
+                                        style="font-family: 'Bangers', cursive;"
+                                    >
+                                        Presupuesto
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y-2 md:divide-y-4 divide-black">
+                                {opc.conceptos.map((c) => (
+                                    <tr class="hover:bg-blue-50 transition-colors group">
+                                        <td
+                                            class="py-4 md:py-8 px-4 md:px-8 font-bold text-xl md:text-3xl text-red-600 uppercase"
+                                            style="font-family: 'Bangers', cursive;"
+                                        >
+                                            {c.item}
+                                        </td>
+                                        <td
+                                            class="py-4 md:py-8 px-4 md:px-8 text-black text-base md:text-lg leading-tight font-bold"
+                                            style="font-family: 'Comic Neue', cursive;"
+                                        >
+                                            {c.detalle}
+                                        </td>
+                                        <td
+                                            class="py-4 md:py-8 px-4 md:px-8 text-right font-black text-2xl md:text-4xl text-black"
+                                            style="font-family: 'Bangers', cursive;"
+                                        >
+                                            ${c.precio.toFixed(2)}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                            <tfoot class="bg-yellow-400 border-t-4 md:border-t-8 border-black">
+                                <tr>
+                                    <td
+                                        colspan="2"
+                                        class="py-6 md:py-10 px-4 md:px-8 text-right font-black text-3xl md:text-5xl uppercase italic transform -skew-x-6"
+                                        style="font-family: 'Bangers', cursive;"
+                                    >
+                                        Inversión Total
+                                    </td>
+                                    <td
+                                        class="py-6 md:py-10 px-4 md:px-8 text-right font-black text-4xl md:text-6xl text-red-600 drop-shadow-[2px_2px_0px_#000]"
+                                        style="font-family: 'Bangers', cursive;"
+                                    >
+                                        ${opc.total.toFixed(2)}
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    {opc.acuerdo_patrocinio ? (
+                        <div class="bg-white border-[6px] border-black p-8 shadow-[10px_10px_0px_0px_#3b82f6] relative transform rotate-1 mb-12">
+                            <h4 class="text-4xl font-black text-blue-600 uppercase mb-8" style="font-family: 'Bangers', cursive;">Compromiso ComicCon SV:</h4>
+                            <div class="space-y-8">
+                                {opc.acuerdo_patrocinio.categorias.map((cat) => (
+                                    <div>
+                                        <h5 class="text-2xl font-black text-red-600 uppercase mb-4 border-b-4 border-black inline-block" style="font-family: 'Bangers', cursive;">{cat.nombre}:</h5>
+                                        <ul class="space-y-3 list-none">
+                                            {cat.items.map((item) => (
+                                                <li class="flex items-start gap-3 text-lg font-bold text-black" style="font-family: 'Comic Neue', cursive;">
+                                                    <span class="text-blue-500 text-2xl leading-none">⚡</span>
+                                                    {item}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ) : (
+                        <div class="flex justify-center mb-12">
+                            <div class="bg-blue-500 border-4 border-black p-4 rotate-1 shadow-[5px_5px_0px_0px_#000]">
+                                <p
+                                    class="text-white font-black text-xl uppercase italic"
+                                    style="font-family: 'Bangers', cursive;"
+                                >
+                                    Método: {opc.metodo_pago}
+                                </p>
+                            </div>
+                        </div>
+                    )}
+
+                    <div class="flex justify-center">
+                        <div class="bg-white border-4 border-black p-4 inline-block shadow-[6px_6px_0px_0px_#000]">
+                            <p
+                                class="text-center text-black font-black text-xl italic"
+                                style="font-family: 'Comic Neue', cursive;"
+                            >
+                                * {opc.notas}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            ))
+        }
+
+        <!-- Value Added Section -->
+        <div id="valor-agregado" class="mt-24 w-full scroll-mt-24">
+            <h3
+                class="text-6xl font-black text-black text-center uppercase mb-12 tracking-widest"
+                style="font-family: 'Bangers', cursive; -webkit-text-stroke: 1px black;"
+            >
+                ¿Por Qué <span class="text-red-600">Fantasma Digital</span>?
+            </h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                {
+                    proposal.valor_agregado.map((valor, idx) => (
+                        <div
+                            class={`bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_#000] transform transition-transform hover:scale-105 ${idx % 2 === 0 ? "rotate-1" : "-rotate-1"}`}
+                        >
+                            <div
+                                class="w-12 h-12 bg-red-600 text-white flex items-center justify-center font-black text-3xl rounded-full border-4 border-black mb-4"
+                                style="font-family: 'Bangers', cursive;"
+                            >
+                                {idx + 1}
+                            </div>
+                            <h5
+                                class="text-2xl font-black text-black uppercase mb-4"
+                                style="font-family: 'Comic Neue', cursive;"
+                            >
+                                {valor.titulo}
+                            </h5>
+                            <p
+                                class="text-lg font-bold text-black italic leading-wider"
+                                style="font-family: 'Comic Neue', cursive;"
+                            >
+                                {valor.descripcion}
+                            </p>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+
+        <!-- Mission Steps Section -->
+        <div
+            class="mt-16 md:mt-24 w-full bg-black p-6 md:p-12 border-[6px] md:border-[8px] border-red-600 shadow-[8px_8px_0px_0px_#3b82f6] md:shadow-[15px_15px_0px_0px_#3b82f6] transform rotate-0 md:rotate-1"
+        >
+            <h3
+                class="text-3xl md:text-5xl font-black text-yellow-400 uppercase mb-8 md:mb-12 text-center tracking-widest leading-tight"
+                style="font-family: 'Bangers', cursive;"
+            >
+                🚀 Pasos para Iniciar la Misión
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6 md:gap-10">
+                <div
+                    class="bg-white p-5 md:p-6 border-4 border-black shadow-[6px_6px_0px_0px_#ef4444] md:shadow-[8px_8px_0px_0px_#ef4444] transition-transform hover:scale-105"
+                >
+                    <h4
+                        class="text-2xl md:text-3xl font-black text-black uppercase mb-3 md:mb-4 leading-tight"
+                        style="font-family: 'Bangers', cursive;"
+                    >
+                        1. Reunión de Alineación
+                    </h4>
+                    <p
+                        class="text-lg md:text-xl font-bold text-gray-800 italic leading-tight"
+                        style="font-family: 'Comic Neue', cursive;"
+                    >
+                        Coordinaremos una sesión vía <span
+                            class="bg-yellow-200 px-1">Meet o Teams</span
+                        > para detallar alcances finales, aclarar dudas e implementar
+                        mejoras.
+                    </p>
+                </div>
+                <div
+                    class="bg-white p-5 md:p-6 border-4 border-black shadow-[6px_6px_0px_0px_#ef4444] md:shadow-[8px_8px_0px_0px_#ef4444] transition-transform hover:scale-105"
+                >
+                    <h4
+                        class="text-2xl md:text-3xl font-black text-black uppercase mb-3 md:mb-4 leading-tight"
+                        style="font-family: 'Bangers', cursive;"
+                    >
+                        2. Activación de Proyecto
+                    </h4>
+                    <p
+                        class="text-lg md:text-xl font-bold text-gray-800 italic leading-tight"
+                        style="font-family: 'Comic Neue', cursive;"
+                    >
+                        El desarrollo se iniciará oficialmente tras la <span
+                            class="bg-green-200 px-1 text-green-800 border-2 border-black inline-block -rotate-1"
+                            >firma del contrato</span
+                        > según el plan seleccionado.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Buttons -->
+            <div class="mt-10 md:mt-12 flex flex-col md:flex-row flex-wrap justify-center gap-4 md:gap-8">
+                <a
+                    href="mailto:info@fantasmadigital.dev"
+                    class="bg-yellow-400 border-[4px] md:border-[6px] border-black px-8 md:px-12 py-3 md:py-5 text-2xl md:text-3xl font-black uppercase shadow-[6px_6px_0px_0px_#ef4444] md:shadow-[10px_10px_0px_0px_#ef4444] hover:scale-110 active:translate-y-2 active:shadow-none transition-all flex items-center justify-center gap-3 md:gap-4 group"
+                    style="font-family: 'Bangers', cursive;"
+                >
+                    <span class="group-hover:animate-bounce">✉️</span> EMAIL
+                </a>
+                <a
+                    href="https://wa.me/50377079798"
+                    target="_blank"
+                    class="bg-green-500 border-[4px] md:border-[6px] border-black px-8 md:px-12 py-3 md:py-5 text-2xl md:text-3xl font-black text-white uppercase shadow-[6px_6px_0px_0px_#000] md:shadow-[10px_10px_0px_0px_#000] hover:scale-110 active:translate-y-2 active:shadow-none transition-all flex items-center justify-center gap-3 md:gap-4 group"
+                    style="font-family: 'Bangers', cursive;"
+                >
+                    <span class="group-hover:animate-spin">💬</span> WHATSAPP
+                </a>
+            </div>
+        </div>
+    </div>
+    <Footer />
+</section>
+
+<style>
+    .halftone-bg {
+        background-image: radial-gradient(#000 1px, transparent 1px);
+        background-size: 10px 10px;
+    }
+
+    .comic-container {
+        position: relative;
+    }
+
+    h1,
+    h2,
+    h3 {
+        /* Removed stroke for better legibility on black text */
+    }
+
+    .active-option {
+        transform: scale(1.1) rotate(-3deg);
+        z-index: 10;
+    }
+
+    .option-btn:not(.active-option) {
+        opacity: 0.7;
+    }
+
+    .option-btn:hover {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #f8fafc;
+    }
+</style>
+
+<script>
+    function setupInteractivity() {
+        const buttons = document.querySelectorAll(".option-btn");
+        const containers = document.querySelectorAll(".proposal-container");
+
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const targetId = btn.getAttribute("data-option-id");
+
+                // Update buttons
+                buttons.forEach((b) => {
+                    b.classList.remove(
+                        "bg-red-600",
+                        "text-white",
+                        "-rotate-2",
+                        "active-option",
+                    );
+                    b.classList.add("bg-white", "text-black", "rotate-1");
+                });
+                btn.classList.remove("bg-white", "text-black", "rotate-1");
+                btn.classList.add(
+                    "bg-red-600",
+                    "text-white",
+                    "-rotate-2",
+                    "active-option",
+                );
+
+                // Update containers
+                containers.forEach((container) => {
+                    if (container.id === targetId) {
+                        container.classList.remove("hidden");
+                        container.classList.add(
+                            "animate-in",
+                            "fade-in",
+                            "duration-500",
+                        );
+                    } else {
+                        container.classList.add("hidden");
+                    }
+                });
+            });
+        });
+    }
+
+    function setupDisclaimer() {
+        const modal = document.getElementById("disclaimer-modal");
+        const closeBtn = document.getElementById("close-disclaimer");
+        const acceptBtn = document.getElementById("accept-disclaimer");
+
+        if (modal) {
+            // Show modal on load
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden"; // Prevent scroll
+
+            const closeModal = () => {
+                modal.classList.add("hidden");
+                document.body.style.overflow = "";
+            };
+
+            closeBtn?.addEventListener("click", closeModal);
+            acceptBtn?.addEventListener("click", closeModal);
+
+            // Close on backdrop click
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) closeModal();
+            });
+        }
+    }
+
+    // Run on first load
+    setupInteractivity();
+    setupDisclaimer();
+
+    // Run on view transitions
+    document.addEventListener("astro:after-swap", () => {
+        setupInteractivity();
+        setupDisclaimer();
+    });
+</script>
